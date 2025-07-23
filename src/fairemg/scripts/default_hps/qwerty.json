@@ -1,0 +1,175 @@
+{
+    "torchrun.nnodes": [
+        2
+    ],
+    "torchrun.nproc_per_node": [
+        8
+    ],
+    "+train_dataset": [
+        "qwerty"
+    ],
+    "train_dataset.devices": [
+        ["semgrd_two_hands"]
+    ],
+    "train_dataset.corpus_ids": [
+        ["qwerty_semgrd_two_hands_train"]
+    ],
+    "train_dataset.augmentation.channel_rotation.should_use": [
+        true
+    ],
+    "train_dataset.augmentation.channel_rotation.min_num_channels": [
+        -1
+    ],
+    "train_dataset.augmentation.channel_rotation.max_num_channels": [
+        1
+    ],
+    "train_dataset.augmentation.temporal_alignment_jitter.should_use": [
+        true
+    ],
+    "train_dataset.augmentation.temporal_alignment_jitter.max_offset": [
+        120
+    ],
+    "train_dataset.filter_config.emg_window_duration": [
+        5.0
+    ],
+    "train_dataset.filter_config.emg_stride_duration": [
+        5.0
+    ],
+    "train_dataset.samples_per_shard": [
+        192
+    ],
+    "+eval_datasets.session_different": [
+        "qwerty"
+    ],
+    "eval_datasets.session_different.devices": [
+        ["semgrd_two_hands"]
+    ],
+    "eval_datasets.session_different.corpus_ids": [
+        ["qwerty_semgrd_two_hands_valid"]
+    ],
+    "eval_datasets.session_different.filter_config.emg_window_duration": [
+        5.0
+    ],
+    "eval_datasets.session_different.filter_config.emg_stride_duration": [
+        5.0
+    ],
+    "eval_datasets.session_different.samples_per_shard": [
+        1
+    ],
+    "+eval_datasets.user_different": [
+        "qwerty"
+    ],
+    "eval_datasets.user_different.devices": [
+        ["semgrd_two_hands"]
+    ],
+    "eval_datasets.user_different.corpus_ids": [
+        ["qwerty_semgrd_two_hands_test"]
+    ],
+    "eval_datasets.user_different.filter_config.emg_window_duration": [
+        5.0
+    ],
+    "eval_datasets.user_different.filter_config.emg_stride_duration": [
+        5.0
+    ],
+    "eval_datasets.user_different.samples_per_shard": [
+        1
+    ],
+    "+model": [
+        "ctc"
+    ],
+    "model.tokenizer": [
+        "char"
+    ],
+    "model.blank_token_id": [
+        98
+    ],
+    "model.num_classes": [
+        99
+    ],
+    "model.num_tokens_to_emit": [
+        -1
+    ],
+    "+model.adapter": [
+        "identity"
+    ],
+    "+model.decoder": [
+        "linear"
+    ],
+    "model.decoder.input_dim": [
+        768
+    ],
+    "optimizer.learning_rate_scheduler": [
+        "cosine"
+    ],
+    "optimizer.max_grad_norm": [
+        0.1
+    ],
+    "optimizer.warmup_ratio": [
+        0.05
+    ],
+    "optimizer.weight_decay": [
+        0.2
+    ],
+    "optimizer.learning_rate": [
+        0.0003
+    ],
+    "trainer.evaluation_strategy": [
+        "epoch"
+    ],
+    "trainer.eval_steps": [
+        1
+    ],
+    "trainer.gradient_accumulation_steps": [
+        1
+    ],
+    "trainer.label_names": [
+        [
+            "tokens"
+        ]
+    ],
+    "trainer.num_train_epochs": [
+        200
+    ],
+    "trainer.save_strategy": [
+        "epoch"
+    ],
+    "trainer.save_steps": [
+        1
+    ],
+    "trainer.save_total_limit": [
+        1
+    ],
+    "trainer.load_best_model_at_end": [
+        true
+    ],
+    "trainer.metric_for_best_model": [
+        "user_different_cer"
+    ],
+    "trainer.greater_is_better": [
+        false
+    ],
+    "trainer.ddp_find_unused_parameters": [
+        true
+    ],
+    "dataloader.num_workers": [
+        4
+    ],
+    "dataloader.per_device_eval_batch_size": [
+        1
+    ],
+    "dataloader.per_device_train_batch_size": [
+        40
+    ],
+    "compiler.should_use": [
+        false
+    ],
+    "logger.logging_steps": [
+        1
+    ],
+    "setup.description": [
+        "Default Qwerty hyperparameters."
+    ],
+    "setup.parent_script_id": [
+        "default"
+    ]
+}

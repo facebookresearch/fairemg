@@ -1,0 +1,112 @@
+{
+    "grouped_hps":[
+        {
+            "model.encoder.feat_projection_dim": [
+                128
+            ],
+            "model.encoder.transformer_feed_forward_dim": [
+                512
+            ],
+            "model.decoder.input_dim": [
+                128
+            ]
+        },
+        {
+            "model.encoder.feat_projection_dim": [
+                256
+            ],
+            "model.encoder.transformer_feed_forward_dim": [
+                1024
+            ],
+            "model.decoder.input_dim": [
+                256
+            ]
+        },
+        {
+            "model.encoder.feat_projection_dim": [
+                512
+            ],
+            "model.encoder.transformer_feed_forward_dim": [
+                2048
+            ],
+            "model.decoder.input_dim": [
+                512
+            ]
+        },
+        {
+            "model.encoder.feat_projection_dim": [
+                1024
+            ],
+            "model.encoder.transformer_feed_forward_dim": [
+                4096
+            ],
+            "model.decoder.input_dim": [
+                1024
+            ]
+        }
+    ],
+    "+model.featurizers.semgrd_two_hands": [
+        "conv"
+    ],
+    "model.featurizers.semgrd_two_hands.name": [
+        "conv_hf"
+    ],
+    "model.featurizers.semgrd_two_hands.input_channels": [
+        32
+    ],
+    "model.featurizers.semgrd_two_hands.dims": [
+        [128, 64, 64]
+    ],
+    "model.featurizers.semgrd_two_hands.kernels": [
+        [11, 3, 3]
+    ],
+    "model.featurizers.semgrd_two_hands.strides": [
+        [11, 3, 3]
+    ],
+    "+model.encoder": [
+        "wav2vec2"
+    ],
+    "model.encoder.name": [
+        "wav2vec2_hf"
+    ],
+    "model.encoder.transformer_num_attention_heads": [
+        16
+    ],
+    "model.encoder.input_feat_dim": [
+        64
+    ],
+    "model.encoder.mask_time_prob": [
+        0.3
+    ],
+    "model.encoder.mask_time_length": [
+        15
+    ],
+    "model.encoder.transformers_dropout": [
+        0.2
+    ],
+    "model.encoder.final_dropout":[
+        0.2
+    ],
+    "model.encoder.feat_projection_dropout":[
+        0.2
+    ],
+    "model.encoder.should_use_causal_attention": [true],
+    "model.encoder.transformer_num_layers":[
+        2,4,6,8,10,12
+    ],
+    "optimizer.learning_rate":[
+        3e-3,
+        1e-3,
+        3e-4,
+        1e-4
+    ],
+    "setup.description": [
+        "Figure 3: Supervised learning -- Scaling and Distilling Transformer Models for sEMG"
+    ],
+    "setup.parent_script_id": [
+        "default"
+    ],
+    "seed.common": [
+        1, 12, 13
+    ]
+}

@@ -1,0 +1,100 @@
+{
+    "grouped_hps": [
+        {
+            "+model.featurizers.semgrd_two_hands": [
+                "conv"
+            ],
+            "model.featurizers.semgrd_two_hands.name": [
+                "conv_hf"
+            ],
+            "model.featurizers.semgrd_two_hands.input_channels": [
+                32
+            ],
+            "model.featurizers.semgrd_two_hands.dims": [
+                [
+                    128,
+                    128,
+                    128
+                ]
+            ],
+            "model.featurizers.semgrd_two_hands.kernels": [
+                [
+                    11,
+                    3,
+                    3
+                ]
+            ],
+            "model.featurizers.semgrd_two_hands.strides": [
+                [
+                    5,
+                    2,
+                    2
+                ]
+            ]
+        },
+        {
+            "+model.featurizers.semgrd_two_hands": [
+                "spectrogram"
+            ],
+            "model.featurizers.semgrd_two_hands.input_channels": [
+                32
+            ],
+            "model.featurizers.semgrd_two_hands.mlp_dims": [
+                [128]
+            ]
+        }
+    ],
+    "model.encoder.feat_projection_dim": [
+        128
+    ],
+    "model.encoder.transformer_feed_forward_dim": [
+        512
+    ],
+    "model.decoder.input_dim": [
+        128
+    ],
+    "model.encoder.input_feat_dim": [
+        128
+    ],
+    "model.encoder.transformer_num_layers": [
+        8
+    ],
+    "model.encoder.transformer_num_attention_heads": [
+        8
+    ],
+    "+model.encoder": [
+        "wav2vec2"
+    ],
+    "model.encoder.name": [
+        "wav2vec2_hf"
+    ],
+    "model.encoder.mask_time_prob": [
+        0.3
+    ],
+    "model.encoder.mask_time_length": [
+        15
+    ],
+    "model.encoder.transformers_dropout": [
+        0.2
+    ],
+    "model.encoder.final_dropout":[
+        0.2
+    ],
+    "model.encoder.feat_projection_dropout":[
+        0.2
+    ],
+    "model.encoder.should_use_causal_attention": [true],
+    "optimizer.learning_rate":[
+        1e-3,
+        3e-4
+    ],
+    "setup.description": [
+        "TODO: Transformer arch ablation"
+    ],
+    "setup.parent_script_id": [
+        "default"
+    ],
+    "seed.common": [
+        1, 12, 123
+    ]
+}

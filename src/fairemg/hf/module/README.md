@@ -1,0 +1,1 @@
+Since files in this folder usually override HF models, we stick to the file and path naming conventions used by HF, for the sake of easy discoverability.

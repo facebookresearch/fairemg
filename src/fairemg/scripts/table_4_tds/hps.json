@@ -1,0 +1,75 @@
+{
+    "grouped_hps": [
+        {
+            "+model.featurizers.semgrd_two_hands": [
+                "conv"
+            ],
+            "model.featurizers.semgrd_two_hands.name": [
+                "conv_hf"
+            ],
+            "model.featurizers.semgrd_two_hands.input_channels": [
+                32
+            ],
+            "model.featurizers.semgrd_two_hands.dims": [
+                [
+                    128,
+                    256,
+                    384
+                ]
+            ],
+            "model.featurizers.semgrd_two_hands.kernels": [
+                [
+                    11,
+                    3,
+                    3
+                ]
+            ],
+            "model.featurizers.semgrd_two_hands.strides": [
+                [
+                    5,
+                    2,
+                    2
+                ]
+            ]
+        },
+        {
+            "+model.featurizers.semgrd_two_hands": [
+                "spectrogram"
+            ],
+            "model.featurizers.semgrd_two_hands.input_channels": [
+                32
+            ],
+            "model.featurizers.semgrd_two_hands.mlp_dims": [
+                [384]
+            ]
+        }
+    ],
+    "+model.encoder": [
+        "tds"
+    ],
+    "model.encoder.num_features": [
+        384
+    ],
+    "model.encoder.block_channels": [
+        [24,24,24,24]
+    ],
+    "model.encoder.kernel_width": [
+        32
+    ],
+    "model.decoder.input_dim": [
+        384
+    ],
+    "optimizer.learning_rate":[
+        1e-3,
+        3e-4
+    ],
+    "setup.description": [
+        "TODO -- TDS"
+    ],
+    "setup.parent_script_id": [
+        "default"
+    ],
+    "seed.common": [
+        1, 12, 123
+    ]
+}

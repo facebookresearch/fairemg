@@ -1,0 +1,22 @@
+name: test-qwerty
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build environment
+        uses: ./.github/actions/build_env
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Qwerty smoke test
+        run: |
+          source venv/bin/activate
+          cd src
+          mkdir -p /home/runner/work/logs/fairemg
+          bash fairemg/scripts/run_dummy_qwerty_local.sh

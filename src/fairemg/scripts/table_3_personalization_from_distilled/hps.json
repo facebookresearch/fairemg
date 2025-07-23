@@ -1,0 +1,180 @@
+{
+    "dataloader.per_device_train_batch_size": [
+        16
+    ],
+    "grouped_hps": [
+        {
+            "train_dataset.corpus_ids": [
+                ["qwerty_semgrd_two_hands_user0_train"]
+            ],
+            "eval_datasets.session_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user0_valid"]
+            ],
+            "eval_datasets.user_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user0_test"]
+            ]
+        },
+        {
+            "train_dataset.corpus_ids": [
+                ["qwerty_semgrd_two_hands_user1_train"]
+            ],
+            "eval_datasets.session_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user1_valid"]
+            ],
+            "eval_datasets.user_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user1_test"]
+            ]
+        },
+        {
+            "train_dataset.corpus_ids": [
+                ["qwerty_semgrd_two_hands_user2_train"]
+            ],
+            "eval_datasets.session_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user2_valid"]
+            ],
+            "eval_datasets.user_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user2_test"]
+            ]
+        },
+        {
+            "train_dataset.corpus_ids": [
+                ["qwerty_semgrd_two_hands_user3_train"]
+            ],
+            "eval_datasets.session_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user3_valid"]
+            ],
+            "eval_datasets.user_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user3_test"]
+            ]
+        },
+        {
+            "train_dataset.corpus_ids": [
+                ["qwerty_semgrd_two_hands_user4_train"]
+            ],
+            "eval_datasets.session_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user4_valid"]
+            ],
+            "eval_datasets.user_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user4_test"]
+            ]
+        },
+        {
+            "train_dataset.corpus_ids": [
+                ["qwerty_semgrd_two_hands_user5_train"]
+            ],
+            "eval_datasets.session_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user5_valid"]
+            ],
+            "eval_datasets.user_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user5_test"]
+            ]
+        },
+        {
+            "train_dataset.corpus_ids": [
+                ["qwerty_semgrd_two_hands_user6_train"]
+            ],
+            "eval_datasets.session_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user6_valid"]
+            ],
+            "eval_datasets.user_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user6_test"]
+            ]
+        },
+        {
+            "train_dataset.corpus_ids": [
+                ["qwerty_semgrd_two_hands_user7_train"]
+            ],
+            "eval_datasets.session_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user7_valid"]
+            ],
+            "eval_datasets.user_different.corpus_ids":[
+                ["qwerty_semgrd_two_hands_user7_test"]
+            ]
+        }
+    ],
+    "+model.featurizers.semgrd_two_hands": [
+        "conv"
+    ],
+    "model.featurizers.semgrd_two_hands.name": [
+        "conv_hf"
+    ],
+    "model.featurizers.semgrd_two_hands.input_channels": [
+        32
+    ],
+    "model.featurizers.semgrd_two_hands.dims": [
+        [128, 64, 64]
+    ],
+    "model.featurizers.semgrd_two_hands.kernels": [
+        [11, 3, 3]
+    ],
+    "model.featurizers.semgrd_two_hands.strides": [
+        [11, 3, 3]
+    ],
+    "+model.encoder": [
+        "wav2vec2"
+    ],
+    "model.encoder.name": [
+        "wav2vec2_hf"
+    ],
+    "model.encoder.mask_time_prob": [
+        0.3
+    ],
+    "model.encoder.mask_time_length": [
+        15
+    ],
+    "model.encoder.transformers_dropout": [
+        0.2
+    ],
+    "model.encoder.final_dropout":[
+        0.2
+    ],
+    "model.encoder.feat_projection_dropout":[
+        0.2
+    ],
+    "model.encoder.should_use_causal_attention": [true],
+    "+model.decoder": [
+        "linear"
+    ],
+    "model.featurizers.semgrd_two_hands.path_to_initialize_weights": [
+        "CHECKPOINT_PATH/model.safetensors"
+    ],
+    "model.featurizers.semgrd_two_hands.key_to_select_weights": ["student.featurizers.semgrd_two_hands."],
+    "model.adapter.path_to_initialize_weights": [
+        "CHECKPOINT_PATH/model.safetensors"
+    ],
+    "model.adapter.key_to_select_weights": ["student.adapter."],
+    "model.encoder.path_to_initialize_weights": [
+        "CHECKPOINT_PATH/model.safetensors"
+    ],
+    "model.encoder.key_to_select_weights": ["student.encoder."],
+    "model.decoder.path_to_initialize_weights": [
+        "CHECKPOINT_PATH/model.safetensors"
+    ],
+    "model.decoder.key_to_select_weights": ["student.decoder."],
+    "optimizer.learning_rate":[
+        3e-3,
+        1e-3,
+        3e-4
+    ],
+    "model.encoder.transformer_num_layers":[
+        6
+    ],
+    "model.encoder.input_feat_dim": [
+        64
+    ],
+    "model.encoder.feat_projection_dim": [
+        256
+    ],
+    "model.encoder.transformer_num_attention_heads": [
+        16
+    ],
+    "model.encoder.transformer_feed_forward_dim": [
+        1024
+    ],
+    "model.decoder.input_dim": [
+        256
+    ],
+    "seed.common": [
+        1, 12, 123
+    ]
+}

@@ -1,0 +1,81 @@
+{
+    "grouped_hps": [
+        {
+            "model.student_model.encoder.feat_projection_dim": [
+                128
+            ],
+            "model.student_model.encoder.transformer_feed_forward_dim": [
+                512
+            ],
+            "model.student_model.decoder.input_dim": [
+                128
+            ]
+        },
+        {
+            "model.student_model.encoder.feat_projection_dim": [
+                256
+            ],
+            "model.student_model.encoder.transformer_feed_forward_dim": [
+                1024
+            ],
+            "model.student_model.decoder.input_dim": [
+                256
+            ]
+        },
+        {
+            "model.student_model.encoder.feat_projection_dim": [
+                512
+            ],
+            "model.student_model.encoder.transformer_feed_forward_dim": [
+                2048
+            ],
+            "model.student_model.decoder.input_dim": [
+                512
+            ]
+        },
+        {
+            "model.student_model.encoder.feat_projection_dim": [
+                1024
+            ],
+            "model.student_model.encoder.transformer_feed_forward_dim": [
+                4096
+            ],
+            "model.student_model.decoder.input_dim": [
+                1024
+            ]
+        }
+    ],
+    "model.teacher_model.featurizers.semgrd_two_hands.path_to_initialize_weights": [
+        "CHECKPOINT_PATH/model.safetensors"
+    ],
+    "model.teacher_model.featurizers.semgrd_two_hands.key_to_select_weights": ["featurizers.semgrd_two_hands."],
+    "model.teacher_model.adapter.path_to_initialize_weights": [
+        "CHECKPOINT_PATH/model.safetensors"
+    ],
+    "model.teacher_model.adapter.key_to_select_weights": ["adapter."],
+    "model.teacher_model.encoder.path_to_initialize_weights": [
+        "CHECKPOINT_PATH/model.safetensors"
+    ],
+    "model.teacher_model.encoder.key_to_select_weights": ["encoder."],
+    "model.teacher_model.decoder.path_to_initialize_weights": [
+        "CHECKPOINT_PATH/model.safetensors"
+    ],
+    "model.teacher_model.decoder.key_to_select_weights": ["decoder."],
+    "model.student_model.encoder.transformer_num_layers":[
+        2,4,6,8,10
+    ],
+    "optimizer.learning_rate": [
+        3e-3,
+        1e-3,
+        3e-4
+    ],
+    "setup.description": [
+        "Figure 3: Distilled -- Scaling and Distilling Transformer Models for sEMG"
+    ],
+    "setup.parent_script_id": [
+        "default"
+    ],
+    "seed.common": [
+        1, 12, 13
+    ]
+}

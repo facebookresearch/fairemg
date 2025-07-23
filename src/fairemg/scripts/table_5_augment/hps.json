@@ -1,0 +1,145 @@
+{
+    "grouped_hps": [
+        {
+            "model.encoder.mask_time_prob": [
+                0.0
+            ],
+            "model.encoder.mask_time_length": [
+                0
+            ],
+            "train_dataset.augmentation.channel_rotation.min_num_channels": [
+                0
+            ],
+            "train_dataset.augmentation.channel_rotation.max_num_channels": [
+                0
+            ]
+        },
+        {
+            "model.encoder.mask_time_prob": [
+                0.0
+            ],
+            "model.encoder.mask_time_length": [
+                0
+            ],
+            "train_dataset.augmentation.channel_rotation.min_num_channels": [
+                -1
+            ],
+            "train_dataset.augmentation.channel_rotation.max_num_channels": [
+                1
+            ]
+        },
+        {
+            "model.encoder.mask_time_prob": [
+                0.3
+            ],
+            "model.encoder.mask_time_length": [
+                7,
+                15
+            ],
+            "train_dataset.augmentation.channel_rotation.min_num_channels": [
+                -1
+            ],
+            "train_dataset.augmentation.channel_rotation.max_num_channels": [
+                1
+            ]
+        },
+        {
+            "model.encoder.mask_time_prob": [
+                0.3
+            ],
+            "model.encoder.mask_time_length": [
+                7,
+                15
+            ],
+            "train_dataset.augmentation.channel_rotation.min_num_channels": [
+                0
+            ],
+            "train_dataset.augmentation.channel_rotation.max_num_channels": [
+                0
+            ]
+        }
+    ],
+    "+model.featurizers.semgrd_two_hands": [
+        "conv"
+    ],
+    "model.featurizers.semgrd_two_hands.name": [
+        "conv_hf"
+    ],
+    "model.featurizers.semgrd_two_hands.input_channels": [
+        32
+    ],
+    "model.featurizers.semgrd_two_hands.dims": [
+        [
+            128,
+            256,
+            256
+        ]
+    ],
+    "model.featurizers.semgrd_two_hands.kernels": [
+        [
+            11,
+            3,
+            3
+        ]
+    ],
+    "model.featurizers.semgrd_two_hands.strides": [
+        [
+            5,
+            2,
+            2
+        ]
+    ],
+    "model.encoder.input_feat_dim": [
+        256
+    ],
+    "model.decoder.input_dim": [
+        256
+    ],
+    "model.encoder.feat_projection_dim": [
+        256
+    ],
+    "model.encoder.transformer_num_layers": [
+        8
+    ],
+    "model.encoder.transformer_feed_forward_dim": [
+        1024
+    ],
+    "model.encoder.transformer_num_attention_heads": [
+        8
+    ],
+    "+model.encoder": [
+        "wav2vec2"
+    ],
+    "model.encoder.name": [
+        "wav2vec2_hf"
+    ],
+    "model.encoder.mask_time_prob": [
+        0.3
+    ],
+    "model.encoder.mask_time_length": [
+        15
+    ],
+    "model.encoder.transformers_dropout": [
+        0.2
+    ],
+    "model.encoder.final_dropout":[
+        0.2
+    ],
+    "model.encoder.feat_projection_dropout":[
+        0.2
+    ],
+    "model.encoder.should_use_causal_attention": [true],
+    "optimizer.learning_rate":[
+        1e-3,
+        3e-4
+    ],
+    "setup.description": [
+        "TODO: augment"
+    ],
+    "setup.parent_script_id": [
+        "2630"
+    ],
+    "seed.common": [
+        1, 12, 123
+    ]
+}

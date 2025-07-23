@@ -1,0 +1,32 @@
+name: lint
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build environment
+        uses: ./.github/actions/build_env
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Lint with black
+        run: |
+          source venv/bin/activate
+          black --check --diff .
+      - name: Lint with isort
+        run: |
+          source venv/bin/activate
+          isort --check-only --diff .
+      - name: Lint with flake8
+        run: |
+          source venv/bin/activate
+          flake8 .
+      - name: Static type checking with mypy
+        run: |
+          source venv/bin/activate
+          mypy .
